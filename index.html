@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hundeshagener Kochum – Wörterbuch</title>
+  <meta name="description" content="Hundeshagener Kochum Wörterbuch – Suche Kochum↔Deutsch." />
+  <style>
+    :root {
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --ink:#10131a;
+      --muted:#5a6475;
+      --line:rgba(16,19,26,.12);
+      --accent:#2563eb;
+      --shadow:0 10px 24px rgba(16,19,26,.10);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 16px;}
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245,247,251,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head-inner{padding:14px 0 12px;display:grid;gap:10px;}
+    h1{margin:0;font-size:22px;line-height:1.15;letter-spacing:.2px;}
+    .subtitle{margin:6px 0 0 0;color:var(--muted);font-size:13px;line-height:1.35;max-width:920px;}
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+    .pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(16,19,26,.14);background:#fff;color:rgba(16,19,26,.75);font-size:12px;white-space:nowrap;}
+
+    .searchbar{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 6px 18px rgba(16,19,26,.06);
+    }
+    .controls{display:grid;grid-template-columns:1fr 220px 220px 120px;gap:10px;}
+    @media (max-width: 860px){.controls{grid-template-columns:1fr 1fr;}}
+    @media (max-width: 520px){
+      .az{ top: 140px; }
+.controls{grid-template-columns:1fr;}}
+    input[type="search"],select,button{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(16,19,26,.14);
+      background:#fff;
+      color:var(--ink);
+      outline:none;
+    }
+    button{cursor:pointer;font-weight:800;background:linear-gradient(180deg,#fff,#f7f9ff);}
+    button:hover{border-color: rgba(37,99,235,.35);}
+
+    main{padding:18px 0 26px;}
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px){
+      .layout{grid-template-columns: 1fr;}
+    }
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+    .card-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+      padding:12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg, rgba(37,99,235,.06), rgba(14,165,233,.02));}
+    .count{font-size:12px;color:var(--muted);}
+    .hint{font-size:12px;color:var(--muted);}
+
+    .az{position: sticky;
+      top: 86px;
+      z-index: 20;
+      display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 12px;border-bottom:1px solid var(--line);background:#fbfcff;}
+    .az a{text-decoration:none;font-size:12px;color:var(--muted);border:1px solid rgba(16,19,26,.14);background:#fff;padding:6px 10px;border-radius:12px;}
+    .az a:hover{border-color:rgba(37,99,235,.45);color:var(--ink);}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:10px;padding:14px;}
+    .letter{margin:14px 0 6px;font-size:12px;letter-spacing:.18em;color:rgba(90,100,117,.85);}
+    .entry{border:1px solid rgba(16,19,26,.10);border-radius:16px;padding:12px;background:#fff;}
+    .k{font-weight:900;font-size:14px;line-height:1.25;}
+    .d{margin-top:6px;font-size:14px;color:rgba(16,19,26,.86);line-height:1.35;}
+    .mini{margin-left:8px;font-size:12px;color:rgba(90,100,117,.85);font-weight:800;}
+    .hl{color:var(--accent);font-weight:950;}
+
+    .side{
+      position: sticky;
+      top: 92px;
+      display:grid;
+      gap: 12px;
+    }
+    @media (max-width: 980px){
+      .side{position: static;}
+    }
+
+    .sidecard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;position:sticky;top:110px;}
+
+    .sidecard .head{
+      padding: 12px 12px 10px;
+      border-bottom:1px solid var(--line);
+    }
+    .sidecard .head b{display:block;font-size:14px;}
+    .sidecard .head span{display:block;margin-top:4px;font-size:12px;color:var(--muted);line-height:1.35;}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-gutter: stable;
+
+    }
+    
+    /* Galerie: eigener Scrollbereich */
+    /* Sidebar bleibt stehen, Galerie kann separat scrollen */
+    .gallery{max-height: calc(100vh - 170px); overflow-y:auto; padding:14px; display:grid; gap:12px;}
+    /* auf kleinen Screens keine Sticky-Sidebar */
+@media (max-width: 980px){ .sidecard{position:static; top:auto;} .gallery{max-height:none;} }
+.photo{
+      border:1px solid rgba(16,19,26,.12);
+      border-radius: 16px;
+      overflow:hidden;
+      background:#fff;
+      cursor:pointer;
+    }
+    .photo img{width:100%;height:200px;object-fit:cover;display:block;}
+    .photo .cap{padding:10px 10px;font-size:12.5px;color:rgba(16,19,26,.82);line-height:1.25;}
+    .photo .cap b{display:block;font-size:13px;margin-bottom:2px;}
+
+    footer{padding:0 0 26px;}
+    .foot{border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 8px 22px rgba(16,19,26,.06);padding:12px 14px;margin-top:14px;}
+    .cr{font-weight:900;}
+    .legal{margin-top:6px;color:var(--muted);font-size:12px;line-height:1.35;}
+
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px;}
+    .modal.open{display:flex;}
+    .modal img{max-width:min(1200px, 96vw);max-height:88vh;border-radius:16px;border:1px solid rgba(255,255,255,.25);box-shadow:0 18px 50px rgba(0,0,0,.45);}
+    .modal .close{position:fixed;top:14px;right:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;
+      padding:10px 12px;border-radius:12px;font-weight:900;cursor:pointer;}
+  
+    .toaz{
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 60;
+      background: #ffffff;
+      border: 1px solid rgba(16,19,26,.14);
+      border-radius: 999px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 24px rgba(16,19,26,.12);
+      font-weight: 900;
+      cursor: pointer;
+      color: rgba(16,19,26,.85);
+    }
+    .toaz:hover{ border-color: rgba(37,99,235,.45); }
+
+
+    .hintline{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(37,99,235,.22);
+      background: rgba(99,102,241,.08);
+      color: rgba(16,19,26,.88);
+      font-weight: 700;
+      font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap head-inner">
+      <div>
+        <h1>Hundeshagener Kochum – Wörterbuch</h1>
+        <p class="subtitle">Anregungen oder fehlende Wörter? Bitte unten ins Kommentarfeld schreiben.</p>
+        <div class="pillrow">
+          <span class="pill">Sofortsuche</span>
+          <span class="pill">Kochum → Deutsch / Deutsch → Kochum</span>
+          <span class="pill">A–Z Sprung</span>
+          <span class="pill">Einfach bedienbar</span>
+        </div>
+
+        <div class="hintline">👉 Bitte klicken Sie in die Felder oder auf einen Buchstaben (A–Z), um das gewünschte Ergebnis anzuzeigen.</div>
+      </div>
+
+      <div class="searchbar">
+        <div class="controls">
+          <input id="q" type="search" placeholder="Suchen… (z. B. multe, Mädchen, Feuerzeug)" autocomplete="off" />
+          <select id="mode" title="Suchrichtung">
+            <option value="both">Beides</option>
+            <option value="k2d">Kochum → Deutsch</option>
+            <option value="d2k">Deutsch → Kochum</option>
+          </select>
+          <select id="sort" title="Sortierung">
+            <option value="k">Sortierung: Kochum</option>
+            <option value="d">Sortierung: Deutsch</option>
+          </select>
+          <button id="clear" title="Suche leeren">Leeren</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap layout">
+      <section>
+        <div class="card">
+          <div class="card-head">
+            <div class="count" id="count">–</div>
+            <div class="hint">Tipp: Schreibweise egal (Groß/Klein). Varianten sind mit „/“ zusammengeführt.</div>
+          </div>
+          <div class="az" id="az"></div>
+          <div id="results" class="grid"></div>
+        </div>
+
+        
+        <section aria-label="Kommentare und Anregungen" style="margin-top:14px;">
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div class="card-head">
+              <div style="font-weight:900;">Kommentare & Anregungen</div>
+              <div class="hint">Du kannst hier fehlende Wörter melden, Korrekturen vorschlagen oder einfach „Danke“ sagen.</div>
+            </div>
+            <div style="padding:14px;">
+              <form id="suggestForm">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                  <div>
+                    <label for="name" style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px;">Name (optional)</label>
+                    <input id="name" type="text" placeholder="z. B. Karl aus Hundeshagen" />
+                  </div>
+                  <div>
+                    <label for="email" style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px;">E-Mail (optional)</label>
+                    <input id="email" type="email" placeholder="nur wenn du Antwort möchtest" />
+                  </div>
+                </div>
+
+                <div style="margin-top:10px;">
+                  <label for="msg" style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px;">Nachricht / fehlende Wörter</label>
+                  <textarea id="msg" rows="5" placeholder="Beispiele:&#10;– Wort: ____  Bedeutung: ____&#10;– Redewendung: ____&#10;– Korrektur: ____" style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(16,19,26,.14); outline:none; font-family:inherit;"></textarea>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                  <button type="button" id="sendMail" style="max-width:260px;">Als E‑Mail senden</button>
+                  <button type="button" id="copyMsg" style="max-width:260px;">Text kopieren</button>
+                  <div class="hint" style="align-self:center;">Hinweis: Diese Seite ist statisch. „Als E‑Mail senden“ öffnet dein E‑Mail‑Programm.</div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+<footer>
+          <div class="foot">
+            <div class="cr">© DerAlte – alle Rechte vorbehalten</div>
+            <div class="legal">
+              Inhalte, Struktur und Darstellung dieses Wörterbuchs sind urheberrechtlich geschützt.
+              Eine Nutzung oder Übernahme – ganz oder teilweise – ist ohne ausdrückliche Zustimmung nicht gestattet.
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="side" aria-label="Fotogalerie">
+        <div class="sidecard">
+          <div class="head">
+            <b>Fotogalerie</b>
+            <span>Hundeshagen – Klick auf ein Foto zum Vergrößern. Später können hier weitere Dorf-Fotos ergänzt werden.</span>
+          </div>
+          <div class="gallery" id="gallery"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <button class="close" id="close" type="button">Schließen</button>
+    <img id="modalImg" src="" alt="Foto" />
+  </div>
+
+  <script>
+    const DATA = [{"k": "abkaspern", "d": "handeln", "m": "Verb"}, {"k": "abknibbsn/dsuknibbsn/knibbsn/vernuggeln", "d": "schließen", "m": "Verb"}, {"k": "achiele/achieln/bicken", "d": "essen", "m": "Verb"}, {"k": "anfunken", "d": "ansehen", "m": "Verb"}, {"k": "armbinkchen", "d": "Armbanduhr", "m": ""}, {"k": "baaraablüh/baaraablühn/parablü", "d": "Regenschirm", "m": ""}, {"k": "ballern", "d": "sitzen", "m": "Verb"}, {"k": "balmen", "d": "hinlegen", "m": "Verb"}, {"k": "beducht", "d": "reich", "m": ""}, {"k": "beekerschkannchen/beekerkasten/beekerschkasten", "d": "Krankenhaus", "m": ""}, {"k": "beekerschkeit", "d": "Krankheit", "m": ""}, {"k": "beekfiest", "d": "Schuster", "m": "Person"}, {"k": "beeger/beeker", "d": "Mann", "m": "Person"}, {"k": "beegersch/bekerisch/bekrisch/fenehrisch", "d": "krank", "m": ""}, {"k": "beesel/beesl/beeselt/kittchen", "d": "Gefängnis", "m": ""}, {"k": "bekahne/bekane", "d": "zu Hause", "m": ""}, {"k": "benne/bennerei", "d": "Schlafplatz", "m": ""}, {"k": "benneschwäche", "d": "Schlafherberge", "m": ""}, {"k": "bennewinde", "d": "Schlafzimmer", "m": ""}, {"k": "bermoogn/bermoken", "d": "Berlin", "m": ""}, {"k": "bich/pich/hellich", "d": "Geld", "m": ""}, {"k": "binke", "d": "Förster", "m": "Person"}, {"k": "bladderd/bladdling", "d": "Tisch", "m": ""}, {"k": "blankertkanone", "d": "Weinflasche", "m": ""}, {"k": "blembelknubberd", "d": "Bierglas", "m": ""}, {"k": "boogern/pukern", "d": "stechen", "m": "Verb"}, {"k": "boonum", "d": "Gesicht", "m": ""}, {"k": "boos/bos", "d": "Wirt", "m": "Person"}, {"k": "boosch", "d": "Blut", "m": ""}, {"k": "brammes/brames", "d": "Bruder", "m": "Person"}, {"k": "branned/brannowes", "d": "Kaffee", "m": ""}, {"k": "brannowesfinnichen/brannowesknubberd", "d": "Kaffeetasse", "m": ""}, {"k": "brannoweskanne", "d": "Kaffeekanne", "m": ""}, {"k": "brennerei/plempelkneipe/plempelwinde/bumms", "d": "Kneipe", "m": ""}, {"k": "buckeln", "d": "tragen", "m": "Verb"}, {"k": "bungerd/kellerschmore", "d": "Keller", "m": ""}, {"k": "bürgermeisder/bürgermeister", "d": "Musiker", "m": "Person"}, {"k": "büfferchen", "d": "Flöte", "m": ""}, {"k": "danger/danajer", "d": "Hunger", "m": ""}, {"k": "dalladsch", "d": "Teller", "m": ""}, {"k": "dermerei", "d": "Logis", "m": ""}, {"k": "dillichen/dilliken/lillichen/lilch/till/tillechen/dilm/trunken/timm", "d": "Mädchen", "m": ""}, {"k": "doogsbauger/tookspauker", "d": "Lehrer", "m": "Person"}, {"k": "dommerich", "d": "Käse", "m": ""}, {"k": "dreschoakel", "d": "Theater", "m": ""}, {"k": "drewes", "d": "Brot", "m": ""}, {"k": "dribbeln/trippeln/puusche", "d": "gehen", "m": "Verb"}, {"k": "duft/joker/jocker", "d": "gut", "m": ""}, {"k": "edde", "d": "Vater", "m": "Person"}, {"k": "eppes/schdichelebbes", "d": "Schneider", "m": "Person"}, {"k": "esel", "d": "Cello", "m": ""}, {"k": "faggeln", "d": "schreiben", "m": "Verb"}, {"k": "fansderkasdn/fiosselfinnichen/seebelkandchen/seewelkasdn/weifkoahstn", "d": "Klo", "m": ""}, {"k": "feddsen", "d": "schlachten", "m": "Verb"}, {"k": "feddserkitte/schlachterkitte", "d": "Fleischerladen", "m": ""}, {"k": "fehme/fähme", "d": "Hand", "m": ""}, {"k": "fimmeln", "d": "riechen", "m": "Verb"}, {"k": "finkelei", "d": "Küche", "m": ""}, {"k": "finkelpott/ftnkeldermes/termes/pott", "d": "Topf", "m": ""}, {"k": "finnichen/kandchen/kanntsch/schuppen/kaschemme/katschemme", "d": "Haus", "m": ""}, {"k": "fiämmichen/flämmichen", "d": "Licht", "m": ""}, {"k": "fiosseldermes", "d": "Nachttopf", "m": ""}, {"k": "fladdern/flodern", "d": "waschen", "m": "Verb"}, {"k": "flebbn", "d": "kassieren", "m": "Verb"}, {"k": "flenn", "d": "lachen", "m": "Verb"}, {"k": "flingdillichen/flingdilm", "d": "Kellnerin", "m": "Person"}, {"k": "floagen", "d": "stehlen", "m": "Verb"}, {"k": "floonen/floonern", "d": "weinen", "m": "Verb"}, {"k": "flossern", "d": "regnen", "m": "Verb"}, {"k": "foods/footz", "d": "Kapellmeister", "m": "Person"}, {"k": "frejate", "d": "Brautschau", "m": ""}, {"k": "funkerd/zunder/zunderchen", "d": "Feuer", "m": ""}, {"k": "funkenstieber", "d": "Schmied", "m": "Person"}, {"k": "garliene/potillche", "d": "Flasche", "m": ""}, {"k": "gasserd/kassert/koasrt", "d": "Gasse", "m": ""}, {"k": "gisch", "d": "Pferdeschlächter", "m": "Person"}, {"k": "gländserd/glandserd/knubberd", "d": "Glas", "m": ""}, {"k": "granisch", "d": "feiner Mann", "m": "Person"}, {"k": "grannids", "d": "Grenze", "m": ""}, {"k": "handschneechen", "d": "Handtuch", "m": ""}, {"k": "hannippel", "d": "Harfenspielerin", "m": "Person"}, {"k": "hardchen/hertchen/rasierhärdchen", "d": "Messer", "m": ""}, {"k": "heejn/hechen", "d": "haben", "m": "Verb"}, {"k": "heiermann", "d": "fünf Mark", "m": "Geld"}, {"k": "hidserd/hidserling/hidsling/ofenling", "d": "Ofen", "m": ""}, {"k": "hidsn", "d": "schmecken", "m": "Verb"}, {"k": "hieben/zosschen/gosschen", "d": "trinken", "m": "Verb"}, {"k": "holende/polente", "d": "Polizei", "m": ""}, {"k": "horchlingsfinnichen", "d": "Radio", "m": ""}, {"k": "hotzen", "d": "Wiege", "m": ""}, {"k": "hubbschderd/hubbserd", "d": "Floh", "m": ""}, {"k": "humml/hummel", "d": "Gitarre", "m": ""}, {"k": "hordich", "d": "Rucksack", "m": ""}, {"k": "hussn/hussen", "d": "laufen", "m": "Verb"}, {"k": "hutschen", "d": "kriechen", "m": "Verb"}, {"k": "jent/jenters", "d": "Leute", "m": ""}, {"k": "jochn­garhene/taschenrutschert", "d": "Schnapsflasche", "m": ""}, {"k": "jochnknubberd/schnapsknubberd", "d": "Schnapsglas", "m": ""}, {"k": "kadedde/schlawiner", "d": "Mensch", "m": "Person"}, {"k": "kahn", "d": "Zuchthaus", "m": ""}, {"k": "kasche/kasch", "d": "Frau", "m": "Person"}, {"k": "kitte/sooker/sookerd/sookerladen/schmoalerdkitten", "d": "Geschäft", "m": ""}, {"k": "kleisfinnichen", "d": "Milchkännchen", "m": ""}, {"k": "klingerdillichen/klingerdilm", "d": "Musikerin", "m": "Person"}, {"k": "knibbskasdn", "d": "Bordell", "m": ""}, {"k": "krabbel", "d": "Kindfrau", "m": ""}, {"k": "kwoaksoalwerei", "d": "Apotheke", "m": ""}, {"k": "lange federn/ruscherd", "d": "Stroh", "m": ""}, {"k": "lüh/babbe", "d": "Harfe", "m": ""}, {"k": "mies", "d": "schlecht", "m": ""}, {"k": "mobbibach/moppibach", "d": "Hundeshagen", "m": ""}, {"k": "musikerdilm", "d": "Musikmädchen", "m": ""}, {"k": "multe/fuckermulte/fukkermulte", "d": "Tasche", "m": ""}, {"k": "needchenbeeker", "d": "Autofahrer", "m": "Person"}, {"k": "obermaentche/obermännchen", "d": "Mütze", "m": ""}, {"k": "ortsdricker/poschn/sterblech", "d": "Pfennig", "m": "Geld"}, {"k": "plempl/plempel", "d": "Bier", "m": ""}, {"k": "plempelbeeker", "d": "Biertrinker", "m": "Person"}, {"k": "sanfdchen/sänftling", "d": "Bett", "m": ""}, {"k": "sänfdchenfloaderei", "d": "Bettwäsche", "m": ""}, {"k": "schalderkitte/schallerkitte/schmolderkitten", "d": "Schule", "m": ""}, {"k": "scharvelle", "d": "Scheune", "m": ""}, {"k": "schbaroagl", "d": "Spiegel", "m": ""}, {"k": "schdäbchen", "d": "Zigarette", "m": ""}, {"k": "schdängkerd", "d": "Stall", "m": ""}, {"k": "schdichelei", "d": "Schneiderei", "m": ""}, {"k": "scheiberling/scheibling", "d": "Fenster", "m": ""}, {"k": "scheiberlingsfinnichen", "d": "Fernseher", "m": ""}, {"k": "schlabbschdendserd", "d": "Ohr", "m": ""}, {"k": "schlappschdends", "d": "Löffel", "m": ""}, {"k": "schwäche", "d": "Gasthaus", "m": ""}, {"k": "sidserd/sidsling", "d": "Stuhl", "m": ""}, {"k": "sofeedchen", "d": "Sofa", "m": ""}, {"k": "spielfinnerchen", "d": "Spielzeug", "m": ""}, {"k": "terling", "d": "Auge", "m": ""}, {"k": "termen", "d": "schlafen", "m": "Verb"}, {"k": "tippeln", "d": "sprechen", "m": "Verb"}, {"k": "tippeljenters", "d": "Hure", "m": "Person"}, {"k": "triddchen/tretling", "d": "Schuh", "m": ""}, {"k": "undergemschl", "d": "Unterhemd", "m": ""}, {"k": "undermalmisch", "d": "Unterrock", "m": ""}, {"k": "underweidchen", "d": "Unterhose", "m": ""}, {"k": "vorbläddje/vorläppchen", "d": "Schürze", "m": ""}, {"k": "wau-wau", "d": "Perücke", "m": ""}, {"k": "weddel", "d": "Tanz", "m": ""}, {"k": "weddeln", "d": "tanzen", "m": "Verb"}, {"k": "weddelfinnichen", "d": "Tanzsaal", "m": ""}, {"k": "weidchen/weidling", "d": "Hose", "m": ""}, {"k": "windermalmisch", "d": "Wintermantel", "m": ""}, {"k": "zunderzeug/zunderknubberd", "d": "Feuerzeug", "m": ""}];
+
+    // Fotos später erweitern: weitere Einträge ins Array hinzufügen
+    const PHOTOS = [
+  {
+    "title": "Dein Opa mit zwei Kumpels",
+    "place": "Hundeshagen",
+    "src": "bilder/001_opa_und_freunde.jpg"
+  },
+  {
+    "title": "Historischer Umzug",
+    "place": "Hundeshagen",
+    "src": "bilder/002_umzug.jpg"
+  },
+  {
+    "title": "Gruß aus Hundeshagen",
+    "place": "Ortsansichten",
+    "src": "bilder/003_gruss_karte1.jpg"
+  },
+  {
+    "title": "Hundeshagen",
+    "place": "Gesamtansicht",
+    "src": "bilder/004_gesamtansicht.jpg"
+  },
+  {
+    "title": "Gruß aus Hundeshagen / Eichsfeld",
+    "place": "Postkarte",
+    "src": "bilder/005_gruss_karte2.jpg"
+  },
+  {
+    "title": "Historische Gebäude und Denkmäler",
+    "place": "Hundeshagen",
+    "src": "bilder/006_denkmaeler.jpg"
+  }
+];
+
+    function norm(s) {
+      return (s ?? "").toString().toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    }
+
+    function highlight(text, query) {
+      if (!query) return escapeHtml(text);
+      const q = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(q, "ig");
+      return escapeHtml(text).replace(re, m => `<span class="hl">${m}</span>`);
+    }
+
+    function getLetter(s) {
+      const n = norm(s);
+      if (!n) return "#";
+      const ch = n[0].toUpperCase();
+      if (ch >= "A" && ch <= "Z") return ch;
+      return "#";
+    }
+
+    function renderAZ(letters) {
+      const el = document.getElementById("az");
+      el.innerHTML = letters.map(L => `<a href="#sec-${L}">${L}</a>`).join("");
+    }
+
+    function buildIndex(list, byKey) {
+      const map = new Map();
+      for (const it of list) {
+        const L = getLetter(it[byKey]);
+        if (!map.has(L)) map.set(L, []);
+        map.get(L).push(it);
+      }
+      const letters = Array.from(map.keys()).sort((a,b)=>a.localeCompare(b, "de"));
+      return { map, letters };
+    }
+
+    function entryCard(it, query, mode) {
+      const mini = it.m ? ` <span class="mini">– ${escapeHtml(it.m)}</span>` : "";
+      if (mode === "d2k") {
+        return `<div class="entry">
+          <div class="k">${highlight(it.d, query)}${mini}</div>
+          <div class="d">${highlight(it.k, query)}</div>
+        </div>`;
+      }
+      return `<div class="entry">
+        <div class="k">${highlight(it.k, query)}${mini}</div>
+        <div class="d">${highlight(it.d, query)}</div>
+      </div>`;
+    }
+
+    function filterData(query, mode) {
+      const q = norm(query);
+      if (!q) return DATA.slice();
+      return DATA.filter(it => {
+        const nk = norm(it.k);
+        const nd = norm(it.d);
+        if (mode === "k2d") return nk.includes(q);
+        if (mode === "d2k") return nd.includes(q);
+        return nk.includes(q) || nd.includes(q);
+      });
+    }
+
+    function sortData(list, sortKey) {
+      const key = sortKey === "d" ? "d" : "k";
+      return list.slice().sort((a,b) => (a[key]||"").localeCompare((b[key]||""), "de", { sensitivity:"base" }));
+    }
+
+    function render() {
+      const q = document.getElementById("q").value;
+      const mode = document.getElementById("mode").value;
+      const sortKey = document.getElementById("sort").value;
+
+      const filtered = filterData(q, mode);
+      const sorted = sortData(filtered, sortKey);
+
+      document.getElementById("count").textContent = `${sorted.length} Einträge`;
+
+      const byKey = sortKey === "d" ? "d" : "k";
+      const { map, letters } = buildIndex(sorted, byKey);
+      renderAZ(letters);
+
+      const out = [];
+      for (const L of letters) {
+        out.push(`<div id="sec-${L}"><div class="letter">${L}</div></div>`);
+        for (const it of map.get(L)) out.push(entryCard(it, norm(q), mode === "both" ? "k2d" : mode));
+      }
+      document.getElementById("results").innerHTML = out.join("");
+    }
+
+    // Gallery
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    function openModal(src, alt) {
+      modalImg.src = src;
+      modalImg.alt = alt || "Foto";
+      modal.classList.add("open");
+    }
+
+
+    async function loadPhotos() {
+      // Erwartete Datei: bilder.txt (eine Zeile pro Bild)
+      // Format: DATEINAME | Titel | Zusatzinfo
+      // Beispiel: 001_opa.jpg | Männer aus Hundeshagen | Dein Opa und Freunde
+      try {
+        const res = await fetch("bilder.txt?ts=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        PHOTOS.length = 0;
+        text.split(/\r?\n/).forEach(line => {
+          const raw = line.trim();
+          if (!raw) return;
+          if (raw.startsWith("#")) return;
+          const parts = raw.split("|").map(p => p.trim());
+          const file = parts[0];
+          if (!file) return;
+          const title = parts[1] || "Foto aus Hundeshagen";
+          const info = parts[2] || "";
+          PHOTOS.push({
+            title: title,
+            place: info,
+            src: "bilder/" + file
+          });
+        });
+      } catch (e) {
+        // Offline/Datei-Block: Standardfoto bleibt sichtbar.
+      }
+    }
+
+
+    function renderGallery() {
+      const g = document.getElementById("gallery");
+      g.innerHTML = PHOTOS.map((p, i) => `
+        <div class="photo" data-i="${i}">
+          ${p.src ? `<img src="${p.src}" alt="${p.title}" />` : `<div style="padding:14px;color:var(--muted);font-size:12px;line-height:1.35;">Keine Bilder gefunden. Bitte <b>bilder.txt</b> und den Ordner <b>bilder/</b> mit hochladen.</div>`}
+          <div class="cap"><b>${escapeHtml(p.title)}</b>${escapeHtml(p.place)}</div>
+        </div>
+      `).join("");
+
+      g.querySelectorAll(".photo").forEach(el => {
+        el.addEventListener("click", () => {
+          const i = Number(el.getAttribute("data-i"));
+          openModal(PHOTOS[i].src, PHOTOS[i].title);
+        });
+      });
+    }
+
+    document.getElementById("close").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
+
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("mode").addEventListener("change", render);
+    document.getElementById("sort").addEventListener("change", render);
+    document.getElementById("clear").addEventListener("click", () => { document.getElementById("q").value=""; render(); });
+
+    const btnAZ = document.getElementById("toaz");
+    if (btnAZ) {
+      btnAZ.addEventListener("click", () => {
+        const az = document.getElementById("az");
+        if (az) az.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+
+    // Kommentare / Anregungen: statisches Formular (E-Mail oder Kopieren)
+    const SEND_TO = "REPLACE_ME_EMAIL"; // <- HIER DEINE E-MAIL EINTRAGEN (z. B. meinname@gmail.com)
+    const btnSend = document.getElementById("sendMail");
+    const btnCopy = document.getElementById("copyMsg");
+    if (btnSend && btnCopy) {
+      btnSend.addEventListener("click", () => {
+        const name = document.getElementById("name")?.value?.trim() || "";
+        const email = document.getElementById("email")?.value?.trim() || "";
+        const msg = document.getElementById("msg")?.value?.trim() || "";
+        if (!msg) { alert("Bitte eine Nachricht eingeben."); return; }
+        const subject = encodeURIComponent("Kochum-Wörterbuch – Kommentar/Anregung");
+        const body = encodeURIComponent(
+          "Kommentar/Anregung zum Hundeshagener Kochum-Wörterbuch\n\n" +
+          (name ? ("Name: " + name + "\n") : "") +
+          (email ? ("E-Mail: " + email + "\n") : "") +
+          "\n" + msg + "\n"
+        );
+        if (SEND_TO === "REPLACE_ME_EMAIL") {
+          alert("Bitte zuerst im Code die Empfänger-E-Mail eintragen (SEND_TO). Danach funktioniert 'Als E‑Mail senden'.");
+          return;
+        }
+        window.location.href = `mailto:${SEND_TO}?subject=${subject}&body=${body}`;
+      });
+
+      btnCopy.addEventListener("click", async () => {
+        const name = document.getElementById("name")?.value?.trim() || "";
+        const email = document.getElementById("email")?.value?.trim() || "";
+        const msg = document.getElementById("msg")?.value?.trim() || "";
+        if (!msg) { alert("Bitte eine Nachricht eingeben."); return; }
+        const text =
+          "Kommentar/Anregung zum Hundeshagener Kochum-Wörterbuch\n" +
+          (name ? ("Name: " + name + "\n") : "") +
+          (email ? ("E-Mail: " + email + "\n") : "") +
+          "\n" + msg;
+        try {
+          await navigator.clipboard.writeText(text);
+          alert("Kopiert. Du kannst den Text jetzt z. B. per WhatsApp, E-Mail oder Facebook schicken.");
+        } catch (e) {
+          alert("Kopieren hat nicht funktioniert. Bitte Text manuell markieren und kopieren.");
+        }
+      });
+    }
+
+    // Initialisierung (damit Galerie & Wörterbuch sofort sichtbar sind)
+    (async () => {
+      try { await loadPhotos(); } catch(e) {}
+      try { renderGallery(); } catch(e) {}
+      try { render(); } catch(e) {}
+    })();
+
+</script>
+  <button class="toaz" id="toaz" type="button" title="Zur A–Z-Leiste">A–Z</button>
+</body>
+</html>
