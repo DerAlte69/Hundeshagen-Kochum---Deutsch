@@ -176,6 +176,21 @@
       font-weight: 700;
       font-size: 14px;
     }
+
+    .status{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(16,19,26,.12);
+      background: rgba(255,255,255,.7);
+      font-size:13px;
+      color: var(--text);
+      display:none;
+    }
+    .status.ok{ display:block; }
+    .status.warn{ display:block; }
+    .status.err{ display:block; }
+
 </style>
 </head>
 <body>
@@ -225,37 +240,31 @@
           <div id="results" class="grid"></div>
         </div>
 
-        
         <section aria-label="Kommentare und Anregungen" style="margin-top:14px;">
           <div class="card" style="padding:0; overflow:hidden;">
             <div class="card-head">
-              <div style="font-weight:900;">Kommentare & Anregungen</div>
-              <div class="hint">Du kannst hier fehlende Wörter melden, Korrekturen vorschlagen oder einfach „Danke“ sagen.</div>
+              <div style="font-weight:900;">Kommentare &amp; Anregungen</div>
+              <div class="hint">Hier kannst du ohne Anmeldung einen Kommentar schreiben. Dein Name und dein Text werden anschließend unten in der Liste angezeigt.</div>
             </div>
-            <div style="padding:14px;">
-              <form id="suggestForm">
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                  <div>
-                    <label for="name" style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px;">Name (optional)</label>
-                    <input id="name" type="text" placeholder="z. B. Karl aus Hundeshagen" />
-                  </div>
-                  <div>
-                    <label for="email" style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px;">E-Mail (optional)</label>
-                    <input id="email" type="email" placeholder="nur wenn du Antwort möchtest" />
-                  </div>
-                </div>
 
-                <div style="margin-top:10px;">
-                  <label for="msg" style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px;">Nachricht / fehlende Wörter</label>
-                  <textarea id="msg" rows="5" placeholder="Beispiele:&#10;– Wort: ____  Bedeutung: ____&#10;– Redewendung: ____&#10;– Korrektur: ____" style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(16,19,26,.14); outline:none; font-family:inherit;"></textarea>
-                </div>
+            <div style="padding:14px; display:grid; gap:12px;">
+              <div class="hint" style="margin:0;">
+                Hinweis: Bitte keine privaten Daten (Telefon, Adresse, E-Mail) in den Kommentar schreiben.
+              </div>
 
-                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-                  <button type="button" id="sendMail" style="max-width:260px;">Als E‑Mail senden</button>
-                  <button type="button" id="copyMsg" style="max-width:260px;">Text kopieren</button>
-                  <div class="hint" style="align-self:center;">Hinweis: Diese Seite ist statisch. „Als E‑Mail senden“ öffnet dein E‑Mail‑Programm.</div>
-                </div>
-              </form>
+              <div style="border:1px solid rgba(16,19,26,.14); border-radius:16px; overflow:hidden; background:#fff;">
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScTY19mXZPTfxcbCREeBFBz_MevbBzlnOXb4h6BgHjx89rMWQ/viewform?embedded=true" width="100%" height="760" frameborder="0" marginheight="0" marginwidth="0" style="display:block;">Lädt…</iframe>
+              </div>
+
+              <div class="hint" style="margin:0;">Öffentliche Kommentare (zum Lesen):</div>
+              <div style="border:1px solid rgba(16,19,26,.14); border-radius:16px; overflow:hidden; background:#fff;">
+                <iframe src="https://docs.google.com/spreadsheets/d/1Tg8Hg18EBgt3K_ndmv3Ynqn1nvelUNhFfk4gcAEux68/pubhtml?gid=822768551&single=true&widget=true&headers=false" width="100%" height="520" frameborder="0" style="display:block;"></iframe>
+              </div>
+
+              <div class="hint" style="margin:0;">
+                Wenn die Liste leer bleibt: In Google Sheets muss die Tabelle einmal unter <b>Datei → Im Web veröffentlichen</b> veröffentlicht sein.
+                <a href="https://docs.google.com/spreadsheets/d/1Tg8Hg18EBgt3K_ndmv3Ynqn1nvelUNhFfk4gcAEux68/pubhtml?gid=822768551" target="_blank" rel="noopener">Kommentare in neuem Tab öffnen</a>
+              </div>
             </div>
           </div>
         </section>
@@ -289,7 +298,7 @@
   </div>
 
   <script>
-    const DATA = [{"k": "abkaspern", "d": "handeln", "m": "Verb"}, {"k": "abknibbsn/dsuknibbsn/knibbsn/vernuggeln", "d": "schließen", "m": "Verb"}, {"k": "achiele/achieln/bicken", "d": "essen", "m": "Verb"}, {"k": "anfunken", "d": "ansehen", "m": "Verb"}, {"k": "armbinkchen", "d": "Armbanduhr", "m": ""}, {"k": "baaraablüh/baaraablühn/parablü", "d": "Regenschirm", "m": ""}, {"k": "ballern", "d": "sitzen", "m": "Verb"}, {"k": "balmen", "d": "hinlegen", "m": "Verb"}, {"k": "beducht", "d": "reich", "m": ""}, {"k": "beekerschkannchen/beekerkasten/beekerschkasten", "d": "Krankenhaus", "m": ""}, {"k": "beekerschkeit", "d": "Krankheit", "m": ""}, {"k": "beekfiest", "d": "Schuster", "m": "Person"}, {"k": "beeger/beeker", "d": "Mann", "m": "Person"}, {"k": "beegersch/bekerisch/bekrisch/fenehrisch", "d": "krank", "m": ""}, {"k": "beesel/beesl/beeselt/kittchen", "d": "Gefängnis", "m": ""}, {"k": "bekahne/bekane", "d": "zu Hause", "m": ""}, {"k": "benne/bennerei", "d": "Schlafplatz", "m": ""}, {"k": "benneschwäche", "d": "Schlafherberge", "m": ""}, {"k": "bennewinde", "d": "Schlafzimmer", "m": ""}, {"k": "bermoogn/bermoken", "d": "Berlin", "m": ""}, {"k": "bich/pich/hellich", "d": "Geld", "m": ""}, {"k": "binke", "d": "Förster", "m": "Person"}, {"k": "bladderd/bladdling", "d": "Tisch", "m": ""}, {"k": "blankertkanone", "d": "Weinflasche", "m": ""}, {"k": "blembelknubberd", "d": "Bierglas", "m": ""}, {"k": "boogern/pukern", "d": "stechen", "m": "Verb"}, {"k": "boonum", "d": "Gesicht", "m": ""}, {"k": "boos/bos", "d": "Wirt", "m": "Person"}, {"k": "boosch", "d": "Blut", "m": ""}, {"k": "brammes/brames", "d": "Bruder", "m": "Person"}, {"k": "branned/brannowes", "d": "Kaffee", "m": ""}, {"k": "brannowesfinnichen/brannowesknubberd", "d": "Kaffeetasse", "m": ""}, {"k": "brannoweskanne", "d": "Kaffeekanne", "m": ""}, {"k": "brennerei/plempelkneipe/plempelwinde/bumms", "d": "Kneipe", "m": ""}, {"k": "buckeln", "d": "tragen", "m": "Verb"}, {"k": "bungerd/kellerschmore", "d": "Keller", "m": ""}, {"k": "bürgermeisder/bürgermeister", "d": "Musiker", "m": "Person"}, {"k": "büfferchen", "d": "Flöte", "m": ""}, {"k": "danger/danajer", "d": "Hunger", "m": ""}, {"k": "dalladsch", "d": "Teller", "m": ""}, {"k": "dermerei", "d": "Logis", "m": ""}, {"k": "dillichen/dilliken/lillichen/lilch/till/tillechen/dilm/trunken/timm", "d": "Mädchen", "m": ""}, {"k": "doogsbauger/tookspauker", "d": "Lehrer", "m": "Person"}, {"k": "dommerich", "d": "Käse", "m": ""}, {"k": "dreschoakel", "d": "Theater", "m": ""}, {"k": "drewes", "d": "Brot", "m": ""}, {"k": "dribbeln/trippeln/puusche", "d": "gehen", "m": "Verb"}, {"k": "duft/joker/jocker", "d": "gut", "m": ""}, {"k": "edde", "d": "Vater", "m": "Person"}, {"k": "eppes/schdichelebbes", "d": "Schneider", "m": "Person"}, {"k": "esel", "d": "Cello", "m": ""}, {"k": "faggeln", "d": "schreiben", "m": "Verb"}, {"k": "fansderkasdn/fiosselfinnichen/seebelkandchen/seewelkasdn/weifkoahstn", "d": "Klo", "m": ""}, {"k": "feddsen", "d": "schlachten", "m": "Verb"}, {"k": "feddserkitte/schlachterkitte", "d": "Fleischerladen", "m": ""}, {"k": "fehme/fähme", "d": "Hand", "m": ""}, {"k": "fimmeln", "d": "riechen", "m": "Verb"}, {"k": "finkelei", "d": "Küche", "m": ""}, {"k": "finkelpott/ftnkeldermes/termes/pott", "d": "Topf", "m": ""}, {"k": "finnichen/kandchen/kanntsch/schuppen/kaschemme/katschemme", "d": "Haus", "m": ""}, {"k": "fiämmichen/flämmichen", "d": "Licht", "m": ""}, {"k": "fiosseldermes", "d": "Nachttopf", "m": ""}, {"k": "fladdern/flodern", "d": "waschen", "m": "Verb"}, {"k": "flebbn", "d": "kassieren", "m": "Verb"}, {"k": "flenn", "d": "lachen", "m": "Verb"}, {"k": "flingdillichen/flingdilm", "d": "Kellnerin", "m": "Person"}, {"k": "floagen", "d": "stehlen", "m": "Verb"}, {"k": "floonen/floonern", "d": "weinen", "m": "Verb"}, {"k": "flossern", "d": "regnen", "m": "Verb"}, {"k": "foods/footz", "d": "Kapellmeister", "m": "Person"}, {"k": "frejate", "d": "Brautschau", "m": ""}, {"k": "funkerd/zunder/zunderchen", "d": "Feuer", "m": ""}, {"k": "funkenstieber", "d": "Schmied", "m": "Person"}, {"k": "garliene/potillche", "d": "Flasche", "m": ""}, {"k": "gasserd/kassert/koasrt", "d": "Gasse", "m": ""}, {"k": "gisch", "d": "Pferdeschlächter", "m": "Person"}, {"k": "gländserd/glandserd/knubberd", "d": "Glas", "m": ""}, {"k": "granisch", "d": "feiner Mann", "m": "Person"}, {"k": "grannids", "d": "Grenze", "m": ""}, {"k": "handschneechen", "d": "Handtuch", "m": ""}, {"k": "hannippel", "d": "Harfenspielerin", "m": "Person"}, {"k": "hardchen/hertchen/rasierhärdchen", "d": "Messer", "m": ""}, {"k": "heejn/hechen", "d": "haben", "m": "Verb"}, {"k": "heiermann", "d": "fünf Mark", "m": "Geld"}, {"k": "hidserd/hidserling/hidsling/ofenling", "d": "Ofen", "m": ""}, {"k": "hidsn", "d": "schmecken", "m": "Verb"}, {"k": "hieben/zosschen/gosschen", "d": "trinken", "m": "Verb"}, {"k": "holende/polente", "d": "Polizei", "m": ""}, {"k": "horchlingsfinnichen", "d": "Radio", "m": ""}, {"k": "hotzen", "d": "Wiege", "m": ""}, {"k": "hubbschderd/hubbserd", "d": "Floh", "m": ""}, {"k": "humml/hummel", "d": "Gitarre", "m": ""}, {"k": "hordich", "d": "Rucksack", "m": ""}, {"k": "hussn/hussen", "d": "laufen", "m": "Verb"}, {"k": "hutschen", "d": "kriechen", "m": "Verb"}, {"k": "jent/jenters", "d": "Leute", "m": ""}, {"k": "jochn­garhene/taschenrutschert", "d": "Schnapsflasche", "m": ""}, {"k": "jochnknubberd/schnapsknubberd", "d": "Schnapsglas", "m": ""}, {"k": "kadedde/schlawiner", "d": "Mensch", "m": "Person"}, {"k": "kahn", "d": "Zuchthaus", "m": ""}, {"k": "kasche/kasch", "d": "Frau", "m": "Person"}, {"k": "kitte/sooker/sookerd/sookerladen/schmoalerdkitten", "d": "Geschäft", "m": ""}, {"k": "kleisfinnichen", "d": "Milchkännchen", "m": ""}, {"k": "klingerdillichen/klingerdilm", "d": "Musikerin", "m": "Person"}, {"k": "knibbskasdn", "d": "Bordell", "m": ""}, {"k": "krabbel", "d": "Kindfrau", "m": ""}, {"k": "kwoaksoalwerei", "d": "Apotheke", "m": ""}, {"k": "lange federn/ruscherd", "d": "Stroh", "m": ""}, {"k": "lüh/babbe", "d": "Harfe", "m": ""}, {"k": "mies", "d": "schlecht", "m": ""}, {"k": "mobbibach/moppibach", "d": "Hundeshagen", "m": ""}, {"k": "musikerdilm", "d": "Musikmädchen", "m": ""}, {"k": "multe/fuckermulte/fukkermulte", "d": "Tasche", "m": ""}, {"k": "needchenbeeker", "d": "Autofahrer", "m": "Person"}, {"k": "obermaentche/obermännchen", "d": "Mütze", "m": ""}, {"k": "ortsdricker/poschn/sterblech", "d": "Pfennig", "m": "Geld"}, {"k": "plempl/plempel", "d": "Bier", "m": ""}, {"k": "plempelbeeker", "d": "Biertrinker", "m": "Person"}, {"k": "sanfdchen/sänftling", "d": "Bett", "m": ""}, {"k": "sänfdchenfloaderei", "d": "Bettwäsche", "m": ""}, {"k": "schalderkitte/schallerkitte/schmolderkitten", "d": "Schule", "m": ""}, {"k": "scharvelle", "d": "Scheune", "m": ""}, {"k": "schbaroagl", "d": "Spiegel", "m": ""}, {"k": "schdäbchen", "d": "Zigarette", "m": ""}, {"k": "schdängkerd", "d": "Stall", "m": ""}, {"k": "schdichelei", "d": "Schneiderei", "m": ""}, {"k": "scheiberling/scheibling", "d": "Fenster", "m": ""}, {"k": "scheiberlingsfinnichen", "d": "Fernseher", "m": ""}, {"k": "schlabbschdendserd", "d": "Ohr", "m": ""}, {"k": "schlappschdends", "d": "Löffel", "m": ""}, {"k": "schwäche", "d": "Gasthaus", "m": ""}, {"k": "sidserd/sidsling", "d": "Stuhl", "m": ""}, {"k": "sofeedchen", "d": "Sofa", "m": ""}, {"k": "spielfinnerchen", "d": "Spielzeug", "m": ""}, {"k": "terling", "d": "Auge", "m": ""}, {"k": "termen", "d": "schlafen", "m": "Verb"}, {"k": "tippeln", "d": "sprechen", "m": "Verb"}, {"k": "tippeljenters", "d": "Hure", "m": "Person"}, {"k": "triddchen/tretling", "d": "Schuh", "m": ""}, {"k": "undergemschl", "d": "Unterhemd", "m": ""}, {"k": "undermalmisch", "d": "Unterrock", "m": ""}, {"k": "underweidchen", "d": "Unterhose", "m": ""}, {"k": "vorbläddje/vorläppchen", "d": "Schürze", "m": ""}, {"k": "wau-wau", "d": "Perücke", "m": ""}, {"k": "weddel", "d": "Tanz", "m": ""}, {"k": "weddeln", "d": "tanzen", "m": "Verb"}, {"k": "weddelfinnichen", "d": "Tanzsaal", "m": ""}, {"k": "weidchen/weidling", "d": "Hose", "m": ""}, {"k": "windermalmisch", "d": "Wintermantel", "m": ""}, {"k": "zunderzeug/zunderknubberd", "d": "Feuerzeug", "m": ""}];
+    const DATA = [{"k": "abkaspern", "d": "handeln", "m": "Verb"}, {"k": "abknibbsn/dsuknibbsn/knibbsn/vernuggeln", "d": "schließen", "m": "Verb"}, {"k": "achiele/achieln/bicken/butten/putten", "d": "essen", "m": "Verb"}, {"k": "anfunken", "d": "ansehen", "m": "Verb"}, {"k": "armbinkchen", "d": "Armbanduhr", "m": ""}, {"k": "baaraablüh/baaraablühn/parablü/baaraablh/baaraablhn", "d": "Regenschirm", "m": ""}, {"k": "ballern", "d": "sitzen", "m": "Verb"}, {"k": "balmen/balmm/palmen", "d": "hinlegen", "m": "Verb"}, {"k": "beducht", "d": "reich", "m": ""}, {"k": "beekerschkannchen/beekerkasten/beekerschkasten", "d": "Krankenhaus", "m": ""}, {"k": "beekerschkeit", "d": "Krankheit", "m": ""}, {"k": "beekfiest", "d": "Schuster", "m": "Person"}, {"k": "beeger/beeker", "d": "Mann", "m": "Person"}, {"k": "beegersch/bekerisch/bekrisch/fenehrisch", "d": "krank", "m": ""}, {"k": "beesel/beesl/beeselt/kittchen", "d": "Gefängnis", "m": ""}, {"k": "bekahne/bekane", "d": "zu Hause", "m": ""}, {"k": "benne/bennerei", "d": "Schlafplatz", "m": ""}, {"k": "benneschwäche", "d": "Schlafherberge", "m": ""}, {"k": "bennewinde", "d": "Schlafzimmer", "m": ""}, {"k": "bermoogn/bermoken", "d": "Berlin", "m": ""}, {"k": "bich/pich/hellich", "d": "Geld", "m": ""}, {"k": "binke", "d": "Förster", "m": "Person"}, {"k": "bladderd/bladdling", "d": "Tisch", "m": ""}, {"k": "blankertkanone", "d": "Weinflasche", "m": ""}, {"k": "blembelknubberd", "d": "Bierglas", "m": ""}, {"k": "boogern/pukern", "d": "stechen", "m": "Verb"}, {"k": "boonum", "d": "Gesicht", "m": ""}, {"k": "boos/bos", "d": "Wirt", "m": "Person"}, {"k": "boosch", "d": "Blut", "m": ""}, {"k": "brammes/brames", "d": "Bruder", "m": "Person"}, {"k": "branned/brannowes", "d": "Kaffee", "m": ""}, {"k": "brannowesfinnichen/brannowesknubberd", "d": "Kaffeetasse", "m": ""}, {"k": "brannoweskanne", "d": "Kaffeekanne", "m": ""}, {"k": "brennerei/plempelkneipe/plempelwinde/bumms/schwache", "d": "Kneipe", "m": ""}, {"k": "buckeln/buggeln/puckeln", "d": "tragen", "m": "Verb"}, {"k": "bungerd/kellerschmore", "d": "Keller", "m": ""}, {"k": "bürgermeisder/bürgermeister/jauner", "d": "Musiker", "m": "Person"}, {"k": "büfferchen", "d": "Flöte", "m": ""}, {"k": "danger/danajer", "d": "Hunger", "m": ""}, {"k": "dalladsch", "d": "Teller", "m": ""}, {"k": "dermerei", "d": "Logis", "m": ""}, {"k": "dillichen/dilliken/lillichen/lilch/till/tillechen/dilm/trunken/timm/tillichen", "d": "Mädchen", "m": ""}, {"k": "doogsbauger/tookspauker", "d": "Lehrer", "m": "Person"}, {"k": "dommerich", "d": "Käse", "m": ""}, {"k": "dreschoakel", "d": "Theater", "m": ""}, {"k": "drewes", "d": "Brot", "m": ""}, {"k": "dribbeln/trippeln/puusche/buschen/puschen", "d": "gehen", "m": "Verb"}, {"k": "duft/joker/jocker/jooker", "d": "gut", "m": ""}, {"k": "edde", "d": "Vater", "m": "Person"}, {"k": "eppes/schdichelebbes", "d": "Schneider", "m": "Person"}, {"k": "esel", "d": "Cello", "m": ""}, {"k": "faggeln", "d": "schreiben", "m": "Verb"}, {"k": "fansderkasdn/fiosselfinnichen/seebelkandchen/seewelkasdn/weifkoahstn", "d": "Klo", "m": ""}, {"k": "feddsen", "d": "schlachten", "m": "Verb"}, {"k": "feddserkitte/schlachterkitte", "d": "Fleischerladen", "m": ""}, {"k": "fehme/fähme", "d": "Hand", "m": ""}, {"k": "fimmeln/schnuffeln", "d": "riechen", "m": "Verb"}, {"k": "finkelei", "d": "Küche", "m": ""}, {"k": "finkelpott/ftnkeldermes/termes/pott", "d": "Topf", "m": ""}, {"k": "finnichen/kandchen/kanntsch/schuppen/kaschemme/katschemme/kantchen", "d": "Haus", "m": ""}, {"k": "fiämmichen/flämmichen", "d": "Licht", "m": ""}, {"k": "fiosseldermes", "d": "Nachttopf", "m": ""}, {"k": "fladdern/flodern", "d": "waschen", "m": "Verb"}, {"k": "flebbn", "d": "kassieren", "m": "Verb"}, {"k": "flenn", "d": "lachen", "m": "Verb"}, {"k": "flingdillichen/flingdilm", "d": "Kellnerin", "m": "Person"}, {"k": "floagen", "d": "stehlen", "m": "Verb"}, {"k": "floonen/floonern", "d": "weinen", "m": "Verb"}, {"k": "flossern", "d": "regnen", "m": "Verb"}, {"k": "foods/footz", "d": "Kapellmeister", "m": "Person"}, {"k": "frejate", "d": "Brautschau", "m": ""}, {"k": "funkerd/zunder/zunderchen", "d": "Feuer", "m": ""}, {"k": "funkenstieber", "d": "Schmied", "m": "Person"}, {"k": "garliene/potillche", "d": "Flasche", "m": ""}, {"k": "gasserd/kassert/koasrt", "d": "Gasse", "m": ""}, {"k": "gisch", "d": "Pferdeschlächter", "m": "Person"}, {"k": "gländserd/glandserd/knubberd", "d": "Glas", "m": ""}, {"k": "granisch", "d": "feiner Mann", "m": "Person"}, {"k": "grannids", "d": "Grenze", "m": ""}, {"k": "handschneechen", "d": "Handtuch", "m": ""}, {"k": "hannippel", "d": "Harfenspielerin", "m": "Person"}, {"k": "hardchen/hertchen/rasierhärdchen", "d": "Messer", "m": ""}, {"k": "heejn/hechen", "d": "haben", "m": "Verb"}, {"k": "heiermann", "d": "fünf Mark", "m": "Geld"}, {"k": "hidserd/hidserling/hidsling/ofenling", "d": "Ofen", "m": ""}, {"k": "hidsn", "d": "schmecken", "m": "Verb"}, {"k": "hieben/zosschen/gosschen/schwachn", "d": "trinken", "m": "Verb"}, {"k": "holende/polente", "d": "Polizei", "m": ""}, {"k": "horchlingsfinnichen", "d": "Radio", "m": ""}, {"k": "hotzen", "d": "Wiege", "m": ""}, {"k": "hubbschderd/hubbserd", "d": "Floh", "m": ""}, {"k": "humml/hummel", "d": "Gitarre", "m": ""}, {"k": "hordich", "d": "Rucksack", "m": ""}, {"k": "hussn/hussen", "d": "laufen", "m": "Verb"}, {"k": "hutschen", "d": "kriechen", "m": "Verb"}, {"k": "jent/jenters", "d": "Leute", "m": ""}, {"k": "jochn­garhene/taschenrutschert", "d": "Schnapsflasche", "m": ""}, {"k": "jochnknubberd/schnapsknubberd", "d": "Schnapsglas", "m": ""}, {"k": "kadedde/schlawiner/kaddede", "d": "Mensch", "m": "Person"}, {"k": "kahn", "d": "Zuchthaus", "m": ""}, {"k": "kasche/kasch/kaliene", "d": "Frau", "m": "Person"}, {"k": "kitte/sooker/sookerd/sookerladen/schmoalerdkitten", "d": "Geschäft", "m": ""}, {"k": "kleisfinnichen", "d": "Milchkännchen", "m": ""}, {"k": "klingerdillichen/klingerdilm", "d": "Musikerin", "m": "Person"}, {"k": "knibbskasdn", "d": "Bordell", "m": ""}, {"k": "krabbel", "d": "Kindfrau", "m": ""}, {"k": "kwoaksoalwerei", "d": "Apotheke", "m": ""}, {"k": "lange federn/ruscherd", "d": "Stroh", "m": ""}, {"k": "lüh/babbe", "d": "Harfe", "m": ""}, {"k": "mies/schoffier/schofier", "d": "schlecht", "m": ""}, {"k": "mobbibach/moppibach", "d": "Hundeshagen", "m": ""}, {"k": "musikerdilm", "d": "Musikmädchen", "m": ""}, {"k": "multe/fuckermulte/fukkermulte", "d": "Tasche", "m": ""}, {"k": "needchenbeeker", "d": "Autofahrer", "m": "Person"}, {"k": "obermaentche/obermännchen", "d": "Mütze", "m": ""}, {"k": "ortsdricker/poschn/sterblech", "d": "Pfennig", "m": "Geld"}, {"k": "plempl/plempel", "d": "Bier", "m": ""}, {"k": "plempelbeeker", "d": "Biertrinker", "m": "Person"}, {"k": "sanfdchen/sänftling", "d": "Bett", "m": ""}, {"k": "sänfdchenfloaderei", "d": "Bettwäsche", "m": ""}, {"k": "schalderkitte/schallerkitte/schmolderkitten", "d": "Schule", "m": ""}, {"k": "scharvelle", "d": "Scheune", "m": ""}, {"k": "schbaroagl", "d": "Spiegel", "m": ""}, {"k": "schdäbchen", "d": "Zigarette", "m": ""}, {"k": "schdängkerd", "d": "Stall", "m": ""}, {"k": "schdichelei", "d": "Schneiderei", "m": ""}, {"k": "scheiberling/scheibling", "d": "Fenster", "m": ""}, {"k": "scheiberlingsfinnichen", "d": "Fernseher", "m": ""}, {"k": "schlabbschdendserd/rauscherd", "d": "Ohr", "m": ""}, {"k": "schlappschdends", "d": "Löffel", "m": ""}, {"k": "schwäche", "d": "Gasthaus", "m": ""}, {"k": "sidserd/sidsling", "d": "Stuhl", "m": ""}, {"k": "sofeedchen", "d": "Sofa", "m": ""}, {"k": "spielfinnerchen", "d": "Spielzeug", "m": ""}, {"k": "terling/derling", "d": "Auge", "m": ""}, {"k": "termen", "d": "schlafen", "m": "Verb"}, {"k": "tippeln", "d": "sprechen", "m": "Verb"}, {"k": "tippeljenters", "d": "Hure", "m": "Person"}, {"k": "triddchen/tretling", "d": "Schuh", "m": ""}, {"k": "undergemschl", "d": "Unterhemd", "m": ""}, {"k": "undermalmisch", "d": "Unterrock", "m": ""}, {"k": "underweidchen", "d": "Unterhose", "m": ""}, {"k": "vorbläddje/vorläppchen", "d": "Schürze", "m": ""}, {"k": "wau-wau", "d": "Hundeshagen", "m": ""}, {"k": "weddel", "d": "Tanz", "m": ""}, {"k": "weddeln/ringeln", "d": "tanzen", "m": "Verb"}, {"k": "weddelfinnichen", "d": "Tanzsaal", "m": ""}, {"k": "weidchen/weidling", "d": "Hose", "m": ""}, {"k": "windermalmisch", "d": "Wintermantel", "m": ""}, {"k": "zunderzeug/zunderknubberd", "d": "Feuerzeug", "m": ""}, {"k": "balch", "d": "Kind", "m": ""}, {"k": "bandatte/pandatte/pantatte", "d": "Kartoffel", "m": ""}, {"k": "beeferfinnichen", "d": "Gewehr", "m": ""}, {"k": "bolfde", "d": "Suppe", "m": ""}, {"k": "butte/putte", "d": "Mund", "m": ""}, {"k": "demmer", "d": "Abdecker", "m": "Person"}, {"k": "dermen", "d": "Brille", "m": ""}, {"k": "dsochensdemmer", "d": "Pferdeschlachter", "m": "Person"}, {"k": "dsoorus/dsoores", "d": "Streit", "m": ""}, {"k": "dsubbm/zappen", "d": "nehmen", "m": "Verb"}, {"k": "dsubfer", "d": "Gitarrenspieler", "m": "Person"}, {"k": "dsienerd", "d": "Koffer", "m": ""}, {"k": "dsinter", "d": "Zigeuner", "m": "Person"}, {"k": "egfachjauner", "d": "Harfenspieler", "m": "Person"}, {"k": "fiddeljauner/fiddijauner", "d": "Geigenspieler", "m": "Person"}, {"k": "goonas/kanas/konas", "d": "Hund", "m": ""}, {"k": "harfendsubfer", "d": "Harfenspieler", "m": "Person"}, {"k": "harfenjule/harfeniulchen", "d": "Harfenmädchen", "m": "Verb"}, {"k": "jaunen/jau nen", "d": "spielen", "m": "Verb"}, {"k": "jochen/jochn", "d": "Schnaps", "m": ""}, {"k": "kaff/koaf", "d": "Dorf", "m": ""}, {"k": "klemser", "d": "Dieb", "m": "Person"}, {"k": "rammeln", "d": "koitieren", "m": "Verb"}, {"k": "rasbeln", "d": "heiraten", "m": "Verb"}, {"k": "rebmosche", "d": "Trompete", "m": ""}, {"k": "rellem", "d": "Laus", "m": ""}, {"k": "riecherd", "d": "Nase", "m": ""}, {"k": "ripperd", "d": "Bauch", "m": ""}, {"k": "roberd", "d": "Teufel", "m": ""}, {"k": "rollern", "d": "fahren", "m": "Verb"}, {"k": "scheeks", "d": "Junge", "m": "Person"}, {"k": "scheibbern", "d": "zahlen", "m": "Verb"}, {"k": "schdamm", "d": "stark", "m": ""}, {"k": "schiewern", "d": "schwören", "m": "Verb"}, {"k": "schiewes", "d": "weg", "m": ""}, {"k": "schiewes puschen", "d": "weggehen", "m": "Verb"}, {"k": "schmalgerd", "d": "Arzt", "m": "Person"}, {"k": "schmingsch/schmingsche", "d": "dick", "m": ""}, {"k": "schmunk/schnunk", "d": "Butter", "m": ""}, {"k": "schnoarz", "d": "Freund", "m": ""}, {"k": "schobbel", "d": "verkaufen", "m": "Verb"}, {"k": "schobbeleute", "d": "Marktleute", "m": "Person"}, {"k": "schrawienchen", "d": "Kinder", "m": ""}, {"k": "schrawm", "d": "Traum", "m": ""}, {"k": "schrubbserde", "d": "Augenbrauen", "m": ""}, {"k": "schuckeln", "d": "schütteln", "m": ""}, {"k": "schulmd", "d": "kostet", "m": ""}, {"k": "schupps", "d": "schief", "m": ""}, {"k": "schweddeln", "d": "schwitzen", "m": "Verb"}, {"k": "taffen", "d": "betteln", "m": ""}, {"k": "talferei", "d": "Bettelei", "m": ""}, {"k": "talfer", "d": "Bettler", "m": "Person"}, {"k": "tuen", "d": "tun", "m": ""}, {"k": "ullmisch", "d": "alt", "m": ""}, {"k": "ullmische", "d": "Mutter", "m": ""}, {"k": "verlinzt", "d": "verstanden", "m": "Verb"}, {"k": "verlusten", "d": "hören", "m": "Verb"}, {"k": "vielsch", "d": "viel", "m": ""}, {"k": "vorknibbsen", "d": "verschließen", "m": "Verb"}, {"k": "vorjaunen", "d": "vorspielen", "m": "Verb"}, {"k": "vorluschen", "d": "vorspielen", "m": "Verb"}, {"k": "wasseln", "d": "betteln", "m": ""}, {"k": "wigserd", "d": "Bart", "m": ""}, {"k": "zinterkaue", "d": "Zigeunerin", "m": "Person"}, {"k": "zintner", "d": "Zigeuner", "m": "Person"}];
 
     // Fotos später erweitern: weitere Einträge ins Array hinzufügen
     const PHOTOS = [
@@ -493,15 +502,28 @@
 
 
     // Kommentare / Anregungen: statisches Formular (E-Mail oder Kopieren)
-    const SEND_TO = "REPLACE_ME_EMAIL"; // <- HIER DEINE E-MAIL EINTRAGEN (z. B. meinname@gmail.com)
+    const SEND_TO = "alterheiko@gmail.com";
     const btnSend = document.getElementById("sendMail");
     const btnCopy = document.getElementById("copyMsg");
+    const statusEl = document.getElementById("suggestStatus");
+
+    function setStatus(text, type="ok") {
+      if (!statusEl) return;
+      statusEl.className = "status " + type;
+      statusEl.textContent = text;
+    }
+
     if (btnSend && btnCopy) {
       btnSend.addEventListener("click", () => {
         const name = document.getElementById("name")?.value?.trim() || "";
         const email = document.getElementById("email")?.value?.trim() || "";
         const msg = document.getElementById("msg")?.value?.trim() || "";
-        if (!msg) { alert("Bitte eine Nachricht eingeben."); return; }
+
+        if (!msg) {
+          setStatus("Bitte erst eine Nachricht eingeben.", "err");
+          return;
+        }
+
         const subject = encodeURIComponent("Kochum-Wörterbuch – Kommentar/Anregung");
         const body = encodeURIComponent(
           "Kommentar/Anregung zum Hundeshagener Kochum-Wörterbuch\n\n" +
@@ -509,10 +531,8 @@
           (email ? ("E-Mail: " + email + "\n") : "") +
           "\n" + msg + "\n"
         );
-        if (SEND_TO === "REPLACE_ME_EMAIL") {
-          alert("Bitte zuerst im Code die Empfänger-E-Mail eintragen (SEND_TO). Danach funktioniert 'Als E‑Mail senden'.");
-          return;
-        }
+
+        setStatus("Ich öffne jetzt dein E-Mail-Programm mit dem fertigen Text. Falls nichts passiert: Bitte in Windows ein Standard-Mailprogramm festlegen (z. B. Outlook/Thunderbird).", "ok");
         window.location.href = `mailto:${SEND_TO}?subject=${subject}&body=${body}`;
       });
 
@@ -520,22 +540,42 @@
         const name = document.getElementById("name")?.value?.trim() || "";
         const email = document.getElementById("email")?.value?.trim() || "";
         const msg = document.getElementById("msg")?.value?.trim() || "";
-        if (!msg) { alert("Bitte eine Nachricht eingeben."); return; }
+
+        if (!msg) {
+          setStatus("Bitte erst eine Nachricht eingeben.", "err");
+          return;
+        }
+
         const text =
           "Kommentar/Anregung zum Hundeshagener Kochum-Wörterbuch\n" +
           (name ? ("Name: " + name + "\n") : "") +
           (email ? ("E-Mail: " + email + "\n") : "") +
           "\n" + msg;
+
         try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            const ta = document.getElementById("msg");
+            if (ta) {
+              ta.focus();
+              ta.select();
+            }
+            setStatus("Dein Browser erlaubt hier kein automatisches Kopieren. Ich habe den Text markiert – bitte jetzt STRG+C drücken.", "warn");
+            return;
+          }
           await navigator.clipboard.writeText(text);
-          alert("Kopiert. Du kannst den Text jetzt z. B. per WhatsApp, E-Mail oder Facebook schicken.");
+          setStatus("Text kopiert. Du kannst ihn jetzt z. B. in Facebook, WhatsApp oder eine E-Mail einfügen.", "ok");
         } catch (e) {
-          alert("Kopieren hat nicht funktioniert. Bitte Text manuell markieren und kopieren.");
+          const ta = document.getElementById("msg");
+          if (ta) {
+            ta.focus();
+            ta.select();
+          }
+          setStatus("Kopieren wurde blockiert. Ich habe den Text markiert – bitte STRG+C drücken.", "warn");
         }
       });
     }
 
-    // Initialisierung (damit Galerie & Wörterbuch sofort sichtbar sind)
+// Initialisierung (damit Galerie & Wörterbuch sofort sichtbar sind)
     (async () => {
       try { await loadPhotos(); } catch(e) {}
       try { renderGallery(); } catch(e) {}
